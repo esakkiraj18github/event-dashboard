@@ -12,10 +12,13 @@ function DashboardView({
   error,
   searchQuery,
   statusFilter,
+  locationFilter,
+  locations,
   sortField,
   sortDirection,
   onSearchChange,
   onFilterChange,
+  onLocationChange,
   onSortFieldChange,
   onSortDirectionToggle,
   onRetry,
@@ -38,10 +41,13 @@ function DashboardView({
       <DashboardControls
         searchQuery={searchQuery}
         statusFilter={statusFilter}
+        locationFilter={locationFilter}
+        locations={locations}
         sortField={sortField}
         sortDirection={sortDirection}
         onSearchChange={onSearchChange}
         onFilterChange={onFilterChange}
+        onLocationChange={onLocationChange}
         onSortFieldChange={onSortFieldChange}
         onSortDirectionToggle={onSortDirectionToggle}
         resultCount={filteredEvents.length}

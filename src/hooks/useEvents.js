@@ -26,6 +26,7 @@ export function useEvents() {
   const [error, setError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState(STATUS_ALL);
+  const [locationFilter, setLocationFilter] = useState('');
   const [sortField, setSortField] = useState(SORT_FIELD_DATE);
   const [sortDirection, setSortDirection] = useState(SORT_DIRECTION_ASC);
   const [activities, setActivities] = useState(INITIAL_ACTIVITIES);
@@ -50,9 +51,9 @@ export function useEvents() {
   }, [fetchEvents]);
 
   const filteredEvents = useMemo(() => {
-    const filtered = filterEvents(events, searchQuery, statusFilter);
+    const filtered = filterEvents(events, searchQuery, statusFilter, locationFilter);
     return sortEvents(filtered, sortField, sortDirection);
-  }, [events, searchQuery, statusFilter, sortField, sortDirection]);
+  }, [events, searchQuery, statusFilter, locationFilter, sortField, sortDirection]);
 
   const addEvent = useCallback((eventData) => {
     setEvents((prev) => {
@@ -91,11 +92,13 @@ export function useEvents() {
     error,
     searchQuery,
     statusFilter,
+    locationFilter,
     sortField,
     sortDirection,
     activities,
     setSearchQuery,
     setStatusFilter,
+    setLocationFilter,
     setSortField,
     toggleSortDirection,
     addEvent,

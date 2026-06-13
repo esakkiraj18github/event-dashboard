@@ -13,6 +13,7 @@ import { useEvents } from '../hooks/useEvents.js';
 import { downloadEventsCsv } from '../utils/exportEvents.js';
 import { getEventInsights } from '../utils/eventInsights.js';
 import { getEventStats } from '../utils/eventStats.js';
+import { getLocations } from '../utils/getLocations.js';
 import ActivityView from '../views/ActivityView.jsx';
 import CreateEventView from '../views/CreateEventView.jsx';
 import DashboardView from '../views/DashboardView.jsx';
@@ -27,11 +28,13 @@ function EventDashboard({ isDark, onToggleTheme }) {
     error,
     searchQuery,
     statusFilter,
+    locationFilter,
     sortField,
     sortDirection,
     activities,
     setSearchQuery,
     setStatusFilter,
+    setLocationFilter,
     setSortField,
     toggleSortDirection,
     addEvent,
@@ -47,6 +50,7 @@ function EventDashboard({ isDark, onToggleTheme }) {
 
   const stats = useMemo(() => getEventStats(events), [events]);
   const insights = useMemo(() => getEventInsights(events), [events]);
+  const locations = useMemo(() => getLocations(events), [events]);
 
   const sharedListProps = {
     filteredEvents,
@@ -54,10 +58,13 @@ function EventDashboard({ isDark, onToggleTheme }) {
     error,
     searchQuery,
     statusFilter,
+    locationFilter,
+    locations,
     sortField,
     sortDirection,
     onSearchChange: setSearchQuery,
     onFilterChange: setStatusFilter,
+    onLocationChange: setLocationFilter,
     onSortFieldChange: setSortField,
     onSortDirectionToggle: toggleSortDirection,
     onRetry: refetch,

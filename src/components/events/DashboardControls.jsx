@@ -2,14 +2,18 @@ import { Download } from 'lucide-react';
 import EventSearch from './EventSearch.jsx';
 import EventSort from './EventSort.jsx';
 import EventStatusFilter from './EventStatusFilter.jsx';
+import EventLocationFilter from './EventLocationFilter.jsx';
 
 function DashboardControls({
   searchQuery,
   statusFilter,
+  locationFilter,
+  locations,
   sortField,
   sortDirection,
   onSearchChange,
   onFilterChange,
+  onLocationChange,
   onSortFieldChange,
   onSortDirectionToggle,
   resultCount,
@@ -26,6 +30,11 @@ function DashboardControls({
 
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center xl:justify-end">
             <EventStatusFilter value={statusFilter} onChange={onFilterChange} />
+            <EventLocationFilter
+              locations={locations}
+              value={locationFilter}
+              onChange={onLocationChange}
+            />
             <EventSort
               sortField={sortField}
               sortDirection={sortDirection}
